@@ -63,7 +63,7 @@ Node-RED has no config file this package can bind to — `settings.js` is a Java
 
 | Model       | File                              | Seeded by               | Rewritten by      | Hand edit survives?                   |
 | ----------- | --------------------------------- | ----------------------- | ----------------- | ------------------------------------- |
-| `storeJson` | `store.json` on `startos`         | merged defaults at init | the three actions | Yes, until an action rewrites the key |
+| `storeJson` | `store.json` on `startos`         | defaults at init        | the three actions | Yes, until an action rewrites the key |
 
 It holds the admin password hash, the flow-credential encryption secret, the safe-mode flag and the time zone. Nothing else reads or writes it, and every key in it is re-read on each start.
 
@@ -93,7 +93,7 @@ Upstream Node-RED has no first-run wizard and no authentication: whoever reaches
 
 On install, `store.json` is seeded and a flow-credential encryption secret is generated into it. No admin password exists yet, so a `critical` task is raised and the service is held stopped until the user runs the action behind it. `setupMain` also throws if it is ever reached with no password hash stored, so the daemon cannot start without one.
 
-The encryption secret is generated once and never rotated. Node-RED encrypts the credentials embedded in flows with it, so a new secret would make every stored flow credential undecryptable.
+Only a fresh install generates the encryption secret. An existing installation fails initialization if its store or secret is missing or invalid. A replacement secret cannot decrypt existing flow credentials.
 
 ## Actions
 

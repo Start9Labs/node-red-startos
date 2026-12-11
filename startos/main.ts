@@ -19,7 +19,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     { imageId: 'node-red' },
     sdk.Mounts.of()
       .mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: '/data',
         readonly: false,
@@ -57,11 +57,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
           starting: 4_000,
           failure: 2_000,
         }),
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://localhost:${uiPort}/auth/login`,
             {
+              signal,
               successMessage: i18n('The flow editor is ready'),
               errorMessage: i18n('The flow editor is not ready'),
             },
