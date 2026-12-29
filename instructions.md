@@ -2,7 +2,7 @@
 
 ## Documentation
 
-- [Node-RED user guide](https://github.com/node-red/node-red.github.io/tree/main/docs/user-guide) — the upstream guide to the editor, writing functions, the palette manager, and runtime configuration.
+- [Node-RED user guide](https://nodered.org/docs/user-guide) — the upstream guide to the editor, writing functions, the palette manager, and runtime configuration.
 - [Node-RED cookbook](https://github.com/node-red/cookbook.nodered.org) — worked recipes for common flow patterns: HTTP endpoints, MQTT, and parsing or transforming messages.
 
 ## What you get on StartOS
